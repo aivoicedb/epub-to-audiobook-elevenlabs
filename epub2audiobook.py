@@ -18,7 +18,7 @@ import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
-# AIVoiceDB catalog voices. We promote these and may earn rewards when you use them.
+# AIVoiceDB catalog voices. We promote these and may earn rewards when you use them. Colby and Marcus earn us more.
 VOICES = {
     "colby": ("XXxEgZQUteXm4aqJs5PQ", "warm Southern storytelling, memoir and history", 177),
     "marcus": ("egdQA558M1sKeWXK6DIf", "business, self-help and other brisk nonfiction", 206),
