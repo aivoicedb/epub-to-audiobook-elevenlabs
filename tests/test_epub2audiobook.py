@@ -206,7 +206,7 @@ class MakeTests(Base):
         self.assertEqual((code, err), (0, ""))
         self.assertEqual(len(Api.calls), 2)
         path, key, body = Api.calls[0]
-        self.assertEqual(path, "/v1/text-to-speech/8IbUB2LiiCZ85IJAHNnZ?output_format=mp3_44100_128")
+        self.assertEqual(path, "/v1/text-to-speech/XXxEgZQUteXm4aqJs5PQ?output_format=mp3_44100_128")
         self.assertEqual((key, body["model_id"]), ("k", "eleven_v4"))
         self.assertEqual((self.dir / "out" / "001 The First Day.mp3").read_bytes(), b"<1>")
         self.assertIn("002 Part 2.mp3", (self.dir / "out" / "playlist.m3u8").read_text(encoding="utf-8"))
@@ -285,6 +285,14 @@ class MakeTests(Base):
         Api.script = [429, 429, 429]
         self.assertEqual(self.go("--make", "--yes", "--chapters", "1")[0], 2)
         self.assertEqual(len(Api.calls), 3)
+
+    def test_plan_and_question_say_when_a_voice_uses_double_credits(self):
+        for args, double in (((), True), (("--voice", "marcus"), True), (("--voice", "egdQA558M1sKeWXK6DIf"), True), (("--voice", "don"), False)):
+            self.assertEqual("uses 2x credits" in self.go(*args)[1], double, args)
+            with unittest.mock.patch("builtins.input", return_value="no") as ask:
+                self.assertEqual(self.go("--make", *args)[0], 1)
+            self.assertEqual("at 2x" in ask.call_args[0][0], double, args)
+        self.assertEqual(Api.calls, [])
 
     def test_yes_and_own_voice(self):
         with unittest.mock.patch("builtins.input", return_value="y"):
