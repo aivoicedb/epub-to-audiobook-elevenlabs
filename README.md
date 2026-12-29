@@ -13,6 +13,8 @@ curl -O https://raw.githubusercontent.com/aivoicedb/epub-to-audiobook-elevenlabs
 python epub2audiobook.py book.epub
 ```
 
+In PowerShell, use `curl.exe` instead of `curl`.
+
 ```text
 Alice's Adventures in Wonderland
 

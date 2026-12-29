@@ -32,7 +32,6 @@ DOUBLE_CREDITS = {VOICES["colby"][0], VOICES["marcus"][0]}
 # Characters per request that ElevenLabs allows: https://elevenlabs.io/docs/overview/models
 LIMITS = {
     "eleven_v4": 100000,
-    "eleven_v4_turbo": 100000,
     "eleven_v3": 5000,
     "eleven_flash_v2_5": 40000,
     "eleven_multilingual_v2": 10000,
