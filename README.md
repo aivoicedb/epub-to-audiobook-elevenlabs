@@ -55,11 +55,14 @@ The MP3s and a playlist go into a folder named after the book. If it stops, run 
 
 | Name | Good for | Listen |
 | --- | --- | --- |
-| `don` (default) | Long audiobooks and documentaries | [Don](https://aivoicedb.com/voices/don) |
-| `colby` | Warm Southern storytelling and history | [Colby](https://aivoicedb.com/voices/colby) |
+| `colby` (default, 2x credits) | Warm Southern storytelling, memoir and history | [Colby](https://aivoicedb.com/voices/colby) |
+| `marcus` (2x credits) | Business, self-help and other brisk nonfiction | [Marcus](https://aivoicedb.com/voices/marcus) |
+| `don` | Long audiobooks and documentaries | [Don](https://aivoicedb.com/voices/don) |
 | `summer` | Sleep stories and meditation | [Summer](https://aivoicedb.com/voices/summer) |
 | `jake` | True crime, mystery and thrillers | [Jake](https://aivoicedb.com/voices/jake) |
 | `dean` | Horror and noir | [Dean](https://aivoicedb.com/voices/dean) |
+
+Colby and Marcus use 2x credits, though that can vary by plan. For a long book at the standard rate, use `--voice don`.
 
 These are ElevenLabs Voice Library voices, so they need a paid ElevenLabs plan over the API. A Free key gets a 402 error. To use a voice from your own account, pass its ID to `--voice`.
 
@@ -75,7 +78,7 @@ Avoid ElevenLabs Default voices such as George and Sarah. They expire on Decembe
 
 ## Who makes this
 
-[AIVoiceDB](https://aivoicedb.com) is independent and not affiliated with ElevenLabs. We promote the five voices above and may earn rewards when you use them.
+[AIVoiceDB](https://aivoicedb.com) is independent and not affiliated with ElevenLabs. We promote the six voices above and may earn rewards when you use them. Colby and Marcus earn us more.
 
 Claude Code helped write this tool. The tests use a fake ElevenLabs server, so they cost nothing: `python -m unittest discover -s tests`. We have not run it against the real API yet, so start with one short chapter and tell us if something is off.
 

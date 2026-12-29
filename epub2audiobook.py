@@ -18,14 +18,17 @@ import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
-# AIVoiceDB catalog voices. We promote these and may earn rewards when you use them.
+# AIVoiceDB catalog voices. We promote these and may earn rewards when you use them. Colby and Marcus earn us more.
 VOICES = {
+    "colby": ("XXxEgZQUteXm4aqJs5PQ", "warm Southern storytelling, memoir and history", 177),
+    "marcus": ("egdQA558M1sKeWXK6DIf", "business, self-help and other brisk nonfiction", 206),
     "don": ("8IbUB2LiiCZ85IJAHNnZ", "long audiobooks and documentaries", 161),
-    "colby": ("XXxEgZQUteXm4aqJs5PQ", "warm Southern storytelling and history", 177),
     "summer": ("AKwz5NMYNqYa2epAwn6M", "sleep stories and meditation", 125),
     "jake": ("ev2kMR9ZJZZsemuogS5u", "true crime, mystery and thrillers", 193),
     "dean": ("5OIl3MClvHTQsNIdLybn", "horror and noir", 157),
 }
+# These have a custom rate, so ElevenLabs charges extra credits. The multiplier can vary by plan.
+DOUBLE_CREDITS = {VOICES["colby"][0], VOICES["marcus"][0]}
 # Characters per request that ElevenLabs allows: https://elevenlabs.io/docs/overview/models
 LIMITS = {
     "eleven_v4": 100000,
@@ -372,7 +375,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Turn an EPUB into one MP3 per chapter with ElevenLabs.")
     parser.add_argument("epub", help="the book")
     parser.add_argument("--make", action="store_true", help="create the audio; without this, only show the plan")
-    parser.add_argument("--voice", default="don", help=f"{', '.join(VOICES)}, or any ElevenLabs voice ID (default: don)")
+    parser.add_argument("--voice", default="colby", help=f"{', '.join(VOICES)}, or any ElevenLabs voice ID (default: colby)")
     parser.add_argument("--model", default="eleven_v4", choices=sorted(LIMITS), help="default: eleven_v4")
     parser.add_argument("--chapters", help="for example 1-3,7 or 2-")
     parser.add_argument("--out", help="output folder (default: named after the book file)")
@@ -411,6 +414,8 @@ def run(args):
     total = sum(len(t) for _, _, pieces in plan for t, _ in pieces)
     print(f"\nVoice: {args.voice} ({note}). Model: {args.model}.")
     print(f"Total: {total:,} characters. Still to create: {new:,}.")
+    if voice in DOUBLE_CREDITS:
+        print("This voice uses 2x credits, though that can vary by plan. For the standard rate, use --voice don.")
     if not args.make:
         print("\nNothing was sent. Add --make to create the audio.")
         return 0
@@ -421,7 +426,7 @@ def run(args):
         raise Problem("ELEVENLABS_API_KEY has a space, line break or other character that can't be in a key.")
     if new and not args.yes:
         try:
-            answer = input(f"\nThis uses your ElevenLabs credits for {new:,} characters. Type yes to continue: ")
+            answer = input(f"\nThis uses your ElevenLabs credits for {new:,} characters{' at 2x' if voice in DOUBLE_CREDITS else ''}. Type yes to continue: ")
         except EOFError:
             answer = ""
         if answer.strip().lower() != "yes":
