@@ -75,8 +75,8 @@ Avoid ElevenLabs Default voices such as George and Sarah. They expire on Decembe
 - Only use books you have the right to record, such as your own or ones in the public domain where you live. Copy-protected EPUBs are refused.
 - Long chapters are sent in parts of up to 5,000 characters. ElevenLabs' request stitching keeps the voice steady between parts, except on `eleven_v3`, which doesn't support it.
 - Footnote numbers are left out when the book marks them as footnotes. Text inside images is not read.
-- The minutes are estimates.
-- Listen before you publish. AI voices can misread names and numbers. Many stores also ask you to say that the narration is AI.
+- The minutes are estimates. To plan a budget, see [what an audiobook costs to narrate](https://aivoicedb.com/cost/audiobook).
+- Listen before you publish. See [how to choose an audiobook voice](https://aivoicedb.com/guides/best-ai-voices-for-audiobooks). AI voices can misread names and numbers. Many stores also ask you to say that the narration is AI.
 
 ## Who makes this
 
